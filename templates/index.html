@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Productos - Inventario</title>
+</head>
+<body>
+  <h2>Inventario de Productos</h2>
+  <p><a href="/logout">Cerrar sesión</a></p>
+  {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+
+  <form method="post">
+    <input name="nombre" placeholder="Nombre" required>
+    <input name="categoria" placeholder="Categoría" required>
+    <input name="precio" type="number" step="0.01" placeholder="Precio" required>
+    <input name="stock" type="number" placeholder="Stock" required>
+    <input name="stock_minimo" type="number" placeholder="Stock mínimo" required>
+    <button type="submit">Guardar producto</button>
+  </form>
+
+  <br>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Mínimo</th><th>Acción</th>
+    </tr>
+    {% for p in productos %}
+    <tr>
+      <td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td>
+      <td>{{ p[3] }}</td><td>{{ p[4] }}</td><td>{{ p[5] }}</td>
+      <td>
+        <form method="post" action="/eliminar/{{ p[0] }}" style="display:inline;">
+          <button type="submit">Borrar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
